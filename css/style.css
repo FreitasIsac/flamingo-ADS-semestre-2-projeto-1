@@ -1,0 +1,103 @@
+/* 1.DECLARAÇÃO DAS VARIAVEIS DE CORES  */
+:root{
+    --cor-fundo: #f0f2f5;
+    --cor-branco: #ffffff;
+    --cor-texto-primário: #1c1e21;
+    --cor-texto-secundádio: #606770;
+    --cor-borda: #dcdfe3;
+    --cor-acento: #007bff;
+}
+
+/* 2.RESET E ESTILOS GLOBAIIS */
+*{
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'segoe UI', Roboto, 
+     Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: var(--cor-fundo);
+    /* Nesse trecho para baixo, os comandos serão para centralizar o card na página para visualização */
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* 3. estilo do componente principal: .card */
+.card {
+background-color: var(--cor-b);
+width: 320px;
+border-radius: 16px;
+box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+/* Amágica da animação começa aqui */
+transition: tranform 0.3s ease, box-shadow 0.3s ease;
+/* esconder qualquer conteúdo filho que possivelmente saia dos limites do card */
+overflow: hidden;
+text-align: center;
+}
+
+/* 4. efeito hover no card */
+.card:hover {
+     transform: translate(-10px); /*Mover o card em 10 px para cima */
+     box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
+}
+
+.card_image-container {
+    width: 100%;
+    height: 200px;
+}
+
+.card_image {
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card_info {
+    padding: 24px;
+}
+
+.card_name {
+    font-size: 1.5rem;
+    color: var(--cor-texto-primario);
+    margin-bottom: 8px;
+}
+
+.card_title {
+    font-size: 1rem;
+    color: var(--cor-texto-secundairo);
+    margin-bottom: 16px;
+}
+
+.card_social {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.card_social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: var(--cor-acento);
+    border: 2px solid var(--cor-acento);
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3 ease;
+}
+
+.card_social a:hover {
+    background-color: var(--cor-acento);
+    color: #fff;
+}
+
+@media (max-width: 400px) {
+    .card {
+        width: 90%;
+    }
+}
